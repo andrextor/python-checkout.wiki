@@ -77,5 +77,7 @@ The project is organized as follows:
 - contracts: Interfaces for reusable components.
 - tests: Unit tests to ensure the library’s functionality.
 
+[Installation](https://github.com/andrextor/python-checkout/wiki/Installation) →
+
 
 
