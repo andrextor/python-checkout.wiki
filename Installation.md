@@ -1,15 +1,8 @@
 We welcome contributions to this project! Follow these steps to contribute:
 
-## Clone the Repository
+1 [Contribution Guide](https://github.com/andrextor/python-checkout/wiki/Contribution)
 
-To start, clone the repository and navigate to the project directory:
-
-```bash
-git clone https://github.com/andrextor/python-checkout.git
-cd python-checkout
-```
-
-## Install Poetry
+## 2 Install Poetry
 
 Ensure Poetry is installed on your system:
 ```bash
