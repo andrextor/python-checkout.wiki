@@ -5,25 +5,20 @@ Here’s a quick example to get you started with the library:
 Set up your Settings object with the necessary credentials:
 
 ```python
-from checkout import Checkout
+from checkout import Checkout, RedirectRequest
 
 # Configuration
-config = {
-    "base_url": "https://example.placetopay.com/redirection/",
-    "login": "your_login",
-    "tranKey": "your_transaction_key",
-    "timeout": 10,
-    "headers": {"Accept": "application/json", 'Content-Type': 'application/json'},
-}
-
-checkout = Checkout(**config)
+checkout = Checkout({
+        "base_url": "https://checkout-co.placetopay.dev/",
+        "login": "e3bba31e633c32c48011a4a70ff60497",
+        "tranKey": "ak5N6IPH2kjljHG3",
+    })
 ```
 
 2.Create a Payment Request
 
 ```python
-from messages.requests.redirect import RedirectRequest
-from messages.responses.redirect import RedirectResponse
+from checkout import RedirectRequest
 
 redirect_request = RedirectRequest(
     amount={"currency": "COP", "total": 10000},
@@ -31,7 +26,7 @@ redirect_request = RedirectRequest(
 )
 
 # This request returns a `RedirectResponse` object containing the process URL.
-response: RedirectResponse = checkout.request(redirect_request)
+response = checkout.request(redirect_request)
 
 print("Redirect to:", response.process_url)
 ```
@@ -39,10 +34,10 @@ print("Redirect to:", response.process_url)
 3.Query a Payment Request
 
 ```python
-from messages.responses.information import RedirectInformation
+
 
 # Query a session by request ID. Returns a `RedirectInformation` object.
-query_response: RedirectInformation = checkout.query(123456)  # Replace with your request ID
+query_response = checkout.query(123456)  # Replace with your request ID
 
 print("Request Status:", query_response.status)
 ```
@@ -50,10 +45,9 @@ print("Request Status:", query_response.status)
 4.Reverse a Payment
 
 ```python
-from messages.responses.reverse import ReverseResponse
 
 # Reverse a transaction. Returns a `ReverseResponse` object.
-reverse_response: ReverseResponse = checkout.reverse("internal_reference")
+reverse_response = checkout.reverse("internal_reference")
 
 print("Reverse Status:", reverse_response.status)
 ```
