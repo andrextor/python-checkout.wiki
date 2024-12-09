@@ -34,7 +34,7 @@ poetry shell
 
 To run tests and check coverage:
 ```bash
-poetry run pytest --cov=src
+poetry run pytest --cov=checkout --cov-report=html
 ```
 
 ## Code Formatting and Linting
