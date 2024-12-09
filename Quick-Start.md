@@ -21,9 +21,11 @@ checkout = Checkout({
 from checkout import RedirectRequest
 
 redirect_request = RedirectRequest(
-    amount={"currency": "COP", "total": 10000},
-    payment={"reference": "TEST123", "description": "Test Payment"}
-)
+        returnUrl="https://example.com/return",
+        ipAddress="192.168.1.1",
+        userAgent="Test User Agent",
+        payment={"reference": "TEST _q", "description": "Test Payment", "amount": {"currency": "COP", "total": 10000}}
+    )
 
 # This request returns a `RedirectResponse` object containing the process URL.
 response = checkout.request(redirect_request)
