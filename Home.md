@@ -9,6 +9,12 @@ This project is a Python library inspired by the [PlaceToPay PHP Redirection Lib
 
 ---
 
+## Integration demo
+
+[Replit Checkout P2P Demo](https://replit.com/@ialopez11012/PlaceToPay-Web-Checkout-Integration-Demo?v=1)
+
+<https://github.com/user-attachments/assets/b2363b94-f59d-4ce4-8a44-72e2e503b6c2>
+
 ## Documentation
 
 See the [Web Checkout API docs](https://docs.placetopay.dev/en/checkout).
@@ -40,11 +46,10 @@ Set up your Settings object with the necessary credentials:
 ```python
 from checkout import Checkout, RedirectRequest
 
-# Configuration
 checkout = Checkout({
         "base_url": "https://checkout-co.placetopay.dev/",
-        "login": "e3bba31e633c32c48011a4a70ff60497",
-        "tranKey": "ak5N6IPH2kjljHG3",
+        "login": "your_login",
+        "tranKey": "your_trankey",
     })
 ```
 
@@ -60,7 +65,6 @@ redirect_request = RedirectRequest(
         payment={"reference": "TEST _q", "description": "Test Payment", "amount": {"currency": "COP", "total": 10000}}
     )
 
-# This request returns a `RedirectResponse` object containing the process URL.
 response = checkout.request(redirect_request)
 
 print("Redirect to:", response.process_url)
@@ -71,7 +75,6 @@ print("Redirect to:", response.process_url)
 ```python
 
 
-# Query a session by request ID. Returns a `RedirectInformation` object.
 query_response = checkout.query(123456)  # Replace with your request ID
 
 print("Request Status:", query_response.status)
