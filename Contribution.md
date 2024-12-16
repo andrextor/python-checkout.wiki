@@ -32,6 +32,6 @@ Open a pull request on GitHub to merge your changes into the main repository.
 
 Feel free to suggest improvements or report issues. Your contributions are greatly appreciated! 🚀
 
-[Back to Home](https://github.com/andrextor/python-checkout/wiki)
+[Installation](https://github.com/andrextor/python-checkout/wiki/Installation)
 
 
