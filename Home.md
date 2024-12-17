@@ -1,4 +1,3 @@
-
 # **Checkout-P2P Python Integration Library**
 
 [![pypi](https://img.shields.io/pypi/v/checkout-p2p.svg)](https://pypi.org/project/checkout-p2p/)
@@ -86,6 +85,8 @@ reverse_response = checkout.reverse("internal_reference")
 
 print("Reverse Status:", reverse_response.status)
 ```
+
+5.Invalidate token
 
 ```python
 invalidate_token_request = {
