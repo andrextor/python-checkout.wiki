@@ -80,6 +80,8 @@ print("Request Status:", query_response.status)
 4 Charge using token
 
 ```python
+from checkout import CollectRequest
+
 collect_request = CollectRequest(
         return_url="https://example.com/return",
         ip_address="192.168.1.1",
