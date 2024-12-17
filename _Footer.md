@@ -1,1 +1,1 @@
-## Authors: Iván Andrés López Gómez <ialopez11012@gmail.com>
+### Author: Iván Andrés López Gómez – ialopez11012@gmail.com
